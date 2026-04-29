@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Stop / Notification hook entrypoint.
+Stop hook entrypoint.
 
 Reads JSON payload from stdin, picks the right text field, and dispatches
 to tts_core.speak(). Always exits 0 — speech failures must never block Claude.
@@ -30,19 +30,12 @@ def extract_text(event: str, payload: dict) -> str:
                 return value
         return ""
 
-    if event == "notification":
-        for key in ("message", "title", "text"):
-            value = payload.get(key)
-            if isinstance(value, str) and value.strip():
-                return value
-        return ""
-
     return ""
 
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--event", choices=["stop", "notification"], required=True)
+    parser.add_argument("--event", choices=["stop"], required=True)
     args = parser.parse_args(argv)
 
     raw = sys.stdin.read() if not sys.stdin.isatty() else ""
