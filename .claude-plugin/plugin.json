@@ -1,0 +1,10 @@
+{
+  "name": "text-to-speech-gc",
+  "description": "Speak Claude Code's responses aloud via ElevenLabs. Stop + Notification hooks talk; new prompts cut the audio.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Giovanni Cordova"
+  },
+  "license": "MIT",
+  "keywords": ["tts", "elevenlabs", "voice", "accessibility", "hooks"]
+}

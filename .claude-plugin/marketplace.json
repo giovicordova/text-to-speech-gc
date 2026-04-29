@@ -1,0 +1,14 @@
+{
+  "name": "text-to-speech-gc",
+  "owner": {
+    "name": "Giovanni Cordova",
+    "email": "cordovagiova@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "text-to-speech-gc",
+      "source": "./",
+      "description": "Speak Claude Code's responses aloud via ElevenLabs. Stop + Notification hooks talk; new prompts cut the audio."
+    }
+  ]
+}
