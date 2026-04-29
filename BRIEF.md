@@ -13,7 +13,6 @@ Give Claude Code a voice. Input stays on Wispr Flow; this project handles output
 
 **In:**
 - Speak Claude Code's final response after each turn (Stop hook).
-- Speak permission prompts and notifications so they aren't silent (Notification hook).
 - One-line install into any project or globally.
 - ElevenLabs as primary voice. Pluggable so a free local fallback (Kokoro / edge-tts) can be swapped in without touching the hook.
 - Voice, model, and speed configurable per user.
@@ -47,7 +46,7 @@ Both wrap one small local script that:
 - **Delivery format:** Plugin first (cleaner one-command install, better portfolio piece). Skill version follows once the plugin is solid — both wrap the same hook script.
 - **What to speak:** smart-trimmed full reply — strip code blocks and noisy markdown, soft-cap at a configurable length (~600 chars). Natural-sounding without droning.
 - **Interrupt behaviour:** soft cap + hard interrupt. Audio is killed the moment a new prompt is submitted; replies past the cap are truncated.
-- **Hooks shipped on day one:** Stop hook (speak final response) AND Notification hook (speak permission prompts). Same script, both essential for eyes-off use.
+- **Hooks shipped on day one:** Stop hook (speak final response) plus UserPromptSubmit hook (interrupt in-flight audio). Notification hook dropped from v0.1 — too noisy in practice and the Stop hook already covers the eyes-off case.
 - **Mute mechanism:** slash command toggle (`/tts on` / `/tts off`) — flips a flag the hook reads. No file-touching or env-var gymnastics.
 - **Manual speak command:** none. Hook-driven only; keep scope tight.
 - **Default voice:** ship one curated ElevenLabs voice as default. User overrides in `~/.claude/tts.env`. No setup-time prompt.

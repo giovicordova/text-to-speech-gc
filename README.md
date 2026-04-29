@@ -1,28 +1,44 @@
 # text-to-speech-gc
 
-Give Claude Code a voice. Wispr Flow handles dictation in; this handles speech out — every reply spoken aloud through ElevenLabs, every permission prompt called out instead of buried, every new prompt cuts the audio so you can interrupt naturally.
-
-> **Status: v0.1 (private).** Goes public under MIT once install runs clean on a fresh machine in <5 min, three voices tested, demo recorded.
+Give Claude Code a voice. Wispr Flow handles dictation in; this handles speech out — every reply spoken aloud through ElevenLabs, and every new prompt cuts the audio so you can interrupt naturally.
 
 ## Install
 
+This repo is a Claude Code plugin marketplace. Add the marketplace, then install the plugin from it.
+
+**From GitHub** (once the repo is published — replace `<your-github-username>` with the actual handle):
+
+```shell
+/plugin marketplace add <your-github-username>/text-to-speech-gc
+/plugin install text-to-speech-gc@text-to-speech-gc
+```
+
+**From a local clone**:
+
 ```bash
-# 1. Clone or download this repo somewhere stable
 git clone <repo-url> ~/code/text-to-speech-gc
+```
 
-# 2. Install it as a Claude Code plugin
-# (in Claude Code) /plugin install ~/code/text-to-speech-gc
+```shell
+/plugin marketplace add ~/code/text-to-speech-gc
+/plugin install text-to-speech-gc@text-to-speech-gc
+```
 
-# 3. Bootstrap config + check tooling
-bash ~/code/text-to-speech-gc/scripts/install.sh
+## Setup
 
-# 4. Drop your ElevenLabs key into the env file
+```bash
+bash scripts/install.sh
+```
+
+Then drop your ElevenLabs key into the env file:
+
+```bash
 $EDITOR ~/.claude/tts/tts.env
 ```
 
-That's it. Restart Claude Code and the next reply talks back.
+Restart Claude Code and the next reply talks back.
 
-### Dependencies
+## Dependencies
 
 - **Python 3.10+** with the `elevenlabs` SDK: `pip3 install --user elevenlabs`
 - **mpv** for audio playback (cleanly killable mid-stream):
@@ -48,19 +64,20 @@ Edit `~/.claude/tts/tts.env`:
 
 ```ini
 ELEVENLABS_API_KEY=sk_...
-VOICE_ID=21m00Tcm4TlvDq8ikWAM   # Rachel by default
+VOICE_ID=EXAVITQu4vr4xnSDxMaL   # Sarah by default (premade, free-tier accessible)
 MODEL_ID=eleven_flash_v2_5       # cheap + fast; eleven_turbo_v2_5 sounds better
 SPEED=1.0                        # 0.7 – 1.2
 MAX_CHARS=600                    # soft cap; long replies truncate at last sentence
 SAY_VOICE=Samantha               # used when ELEVENLABS_API_KEY is empty
 ```
 
+On the free tier, stick with premade voices in your account. Voices from the public voice library require a paid plan.
+
 ## How it works
 
-Three Claude Code hooks, one shared script:
+Two Claude Code hooks, one shared script:
 
 - **Stop hook** → strips markdown, soft-caps at `MAX_CHARS`, streams ElevenLabs audio into `mpv`. Async, so Claude doesn't wait on it.
-- **Notification hook** (`permission_prompt|idle_prompt`) → speaks the prompt text so silent prompts don't slip past.
 - **UserPromptSubmit hook** → reads the in-flight playback PID, `killpg`s it. Runs in <100ms.
 
 State lives in `~/.claude/tts/`:
@@ -83,11 +100,15 @@ The `MAX_CHARS` cap is your main lever. Drop it if you want shorter speech and l
 3. `cat ~/.claude/tts/speak.log` — errors land here.
 
 **Speech keeps playing after I submit a new prompt.**
-The UserPromptSubmit hook needs Claude Code v??? or newer. Check `~/.claude/tts/playback.pid` exists during speech; if it's missing, the Stop hook isn't writing it (look in `speak.log`).
+Needs a recent Claude Code with UserPromptSubmit hook support. Check `~/.claude/tts/playback.pid` exists during speech; if it's missing, the Stop hook isn't writing it (look in `speak.log`).
 
 **Voice sounds off.**
 Try the `eleven_turbo_v2_5` model in `tts.env` — slower latency, better quality.
 
 ## License
 
-MIT (once public).
+MIT — see LICENSE.
+
+## Status
+
+v0.1
