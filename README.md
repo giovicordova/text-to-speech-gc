@@ -6,17 +6,17 @@ Give Claude Code a voice. Wispr Flow handles dictation in; this handles speech o
 
 This repo is a Claude Code plugin marketplace. Add the marketplace, then install the plugin from it.
 
-**From GitHub** (once the repo is published — replace `<your-github-username>` with the actual handle):
+**From GitHub**:
 
 ```shell
-/plugin marketplace add <your-github-username>/text-to-speech-gc
+/plugin marketplace add giovicordova/text-to-speech-gc
 /plugin install text-to-speech-gc@text-to-speech-gc
 ```
 
 **From a local clone**:
 
 ```bash
-git clone <repo-url> ~/code/text-to-speech-gc
+git clone https://github.com/giovicordova/text-to-speech-gc.git ~/code/text-to-speech-gc
 ```
 
 ```shell
