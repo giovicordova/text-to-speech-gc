@@ -88,9 +88,9 @@ State lives in `~/.claude/tts/`:
 
 ## Costs
 
-ElevenLabs Flash v2.5 is roughly $0.06 per 1,000 characters. With `MAX_CHARS=600` that's about 4¢ per spoken reply. Heavy daily use lands around $1–2/day; light use is closer to lunch money.
+You pay ElevenLabs per character spoken. Current pricing lives at https://elevenlabs.io/pricing — check there for the up-to-date rate on whichever model you set in `tts.env`.
 
-The `MAX_CHARS` cap is your main lever. Drop it if you want shorter speech and lower bills.
+`MAX_CHARS` in `tts.env` is your main lever: drop it for shorter speech and lower bills, raise it if you want full replies.
 
 ## Troubleshooting
 
